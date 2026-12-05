@@ -20,9 +20,24 @@ pio run -e stm8s003f3 -t upload
 
 ## Pin connections
 
-- PD2: direct 40 Hz GPIO waveform at 50% duty cycle.
+- PD2: direct 40 Hz GPIO waveform at approximately 48% duty cycle with the
+  current settings.
 - PC3: not used.
 - PA1: LED output, toggled every 500 ms using TIM4 update events.
+
+## PWM frequency and duty cycle
+
+Edit `PWM_HIGH_TICKS` and `PWM_LOW_TICKS` in `src/main.c`. TIM4 updates every
+1 ms, so:
+
+- Frequency in Hz = `1000 / (PWM_HIGH_TICKS + PWM_LOW_TICKS)`.
+- Duty cycle in percent = `PWM_HIGH_TICKS / (PWM_HIGH_TICKS + PWM_LOW_TICKS) * 100`.
+
+The current values (`12` and `13`) give 40 Hz at 48% duty. For 50 Hz at 50%
+duty, set both values to `10`.
+
+The PCB manufacturing Gerber and drill files are in
+[`gerber-obmanka-pcb/`](../gerber-obmanka-pcb/).
 
 For a 3-pin 12 V DC fan, connect its red wire to 12 V and its black wire to
 the drain of an N-channel MOSFET. Connect the MOSFET source to ground and PD2
